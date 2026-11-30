@@ -123,6 +123,19 @@ function stopCurrentSongForPlayer(player) {
     }
 }
 
+function stopSongForAllPlayers(songIndex) {
+    if (songIndex < 0 || songIndex >= SONGS.length) return;
+    const soundId = SONGS[songIndex].id;
+
+    for (const player of world.getAllPlayers()) {
+        try {
+            player.stopSound(soundId);
+        } catch (error) {
+            console.warn(`[Luminote Xmas BGM] ${player.name} の曲停止に失敗: ${error}`);
+        }
+    }
+}
+
 function openVolumeMenu(player) {
     new ModalFormData()
         .title("Luminote 音量設定")
@@ -213,11 +226,13 @@ function startSong(songIndex) {
     const durationTicks = SONG_TICKS[songIndex];
 
     system.runTimeout(() => {
+        // 曲の再生時間が終わったら、次の曲へ進む前に必ず停止する
+        stopSongForAllPlayers(songIndex);
         isPlaying = false;
 
         if (Date.now() >= END_TIME) {
             currentSongIndex = -1;
-            console.warn("[Luminote Xmas BGM] 最後の曲が終了しました。");
+            console.warn("[Luminote Xmas BGM] 最後の曲が終了し、再生を停止しました。");
             return;
         }
 
