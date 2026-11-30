@@ -4,27 +4,15 @@
     "name": "Luminote",
     "description": "Minecraftに曲を追加するビヘイビアーパックです。\n作者:H2SO49328 Discord: himajin.net",
     "uuid": "8b83f62f-248c-423f-a486-f366b44329ba",
-    "version": [
-      1,
-      0,
-      8
-    ],
-    "min_engine_version": [
-      1,
-      21,
-      0
-    ]
+    "version": [1,0,8],
+    "min_engine_version": [1,21,0]
   },
   "modules": [
     {
       "type": "script",
       "language": "javascript",
       "uuid": "1f47a20d-9abd-4399-9843-d7626759882a",
-      "version": [
-        1,
-        0,
-        8
-      ],
+      "version": [1,0,8],
       "entry": "scripts/main.js"
     }
   ],
@@ -35,11 +23,7 @@
     },
     {
       "uuid": "a71e2b91-9d4c-4e32-8f51-7a21c9d84310",
-      "version": [
-        1,
-        0,
-        2
-      ]
+      "version": [1,0,2]
     },
     {
       "module_name": "@minecraft/server-ui",

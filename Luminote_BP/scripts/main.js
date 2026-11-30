@@ -240,7 +240,6 @@ function startSong(songIndex) {
     const durationTicks = SONG_TICKS[songIndex];
 
     system.runTimeout(() => {
-        // 曲の再生時間が終わったら、次の曲へ進む前に必ず停止する
         stopSongForAllPlayers(songIndex);
         isPlaying = false;
 
