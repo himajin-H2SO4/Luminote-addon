@@ -25,7 +25,6 @@ const LUMINOTE_INSTALLED_TAG = "luminote_installed";
 const LUMINOTE_DISABLED_TAG = "luminote_music_off";
 const LUMINOTE_VOLUME_TAG_PREFIX = "luminote_volume_";
 const DEFAULT_MUSIC_VOLUME = 50;
-const MENU_CHAT_COMMAND = "!luminote";
 
 const SONG_TICKS = SONGS.map(song =>
     Math.ceil(song.seconds * TICKS_PER_SECOND) + SAFETY_GAP_TICKS
@@ -193,22 +192,6 @@ function openMusicMenu(player) {
             console.warn(`[Luminote] 設定メニューを開けませんでした: ${error}`);
         });
 }
-
-// チャットで !luminote と入力すると、本人用の音楽設定メニューを開く
-world.beforeEvents.chatSend.subscribe(event => {
-    if (event.message.trim().toLowerCase() !== MENU_CHAT_COMMAND) return;
-
-    event.cancel = true;
-    const player = event.sender;
-
-    system.run(() => {
-        try {
-            openMusicMenu(player);
-        } catch (error) {
-            console.warn(`[Luminote] メニュー表示に失敗: ${error}`);
-        }
-    });
-});
 
 function startSong(songIndex) {
     const now = Date.now();
