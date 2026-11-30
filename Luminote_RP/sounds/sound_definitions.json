@@ -1,0 +1,105 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "luminote.xmassong01": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/music/xmassong01",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "luminote.xmassong02": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/music/xmassong02",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "luminote.xmassong03": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/music/xmassong03",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "luminote.xmassong04": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/music/xmassong04",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "luminote.xmassong05": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/music/xmassong05",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "luminote.xmassong06": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/music/xmassong06",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "luminote.xmassong07": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/music/xmassong07",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "luminote.xmassong08": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/music/xmassong08",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "luminote.xmassong09": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/music/xmassong09",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "luminote.xmassong10": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/music/xmassong10",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    }
+  }
+}
