@@ -123,6 +123,21 @@ function stopCurrentSongForPlayer(player) {
     }
 }
 
+function enforcePlayerMusicSettings() {
+    if (currentSongIndex < 0 || !isPlaying) return;
+
+    const soundId = SONGS[currentSongIndex].id;
+    for (const player of world.getAllPlayers()) {
+        if (isMusicEnabled(player) && getMusicVolume(player) > 0) continue;
+
+        try {
+            player.stopSound(soundId);
+        } catch (error) {
+            console.warn(`[Luminote Xmas BGM] ${player.name} の設定反映に失敗: ${error}`);
+        }
+    }
+}
+
 function stopSongForAllPlayers(songIndex) {
     if (songIndex < 0 || songIndex >= SONGS.length) return;
     const soundId = SONGS[songIndex].id;
@@ -309,6 +324,7 @@ system.runInterval(() => {
 }, 20);
 
 system.runInterval(syncSchedule, 20);
+system.runInterval(enforcePlayerMusicSettings, 2);
 system.runTimeout(syncSchedule, 1);
 
 const jstNow = new Date(Date.now() + JST_OFFSET_MS);
