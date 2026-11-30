@@ -32,6 +32,7 @@ const SONG_TICKS = SONGS.map(song =>
 const CYCLE_TICKS = SONG_TICKS.reduce((sum, ticks) => sum + ticks, 0);
 
 let isPlaying = false;
+const activeSoundInstances = new Map();
 let pendingBoundary = false;
 let currentSongIndex = -1;
 let nextBoundaryTimer = undefined;
@@ -103,7 +104,10 @@ function playForEnabledPlayers(songIndex) {
         }
 
         try {
-            player.playSound(song.id, { volume: volume / 100 });
+            const soundInstance = player.playSound(song.id, { volume: volume / 100 });
+            if (soundInstance && typeof soundInstance.stop === "function") {
+                activeSoundInstances.set(player.id, soundInstance);
+            }
             played++;
         } catch (error) {
             console.warn(`[Luminote Xmas BGM] ${player.name} への再生に失敗: ${error}`);
@@ -114,12 +118,15 @@ function playForEnabledPlayers(songIndex) {
 }
 
 function stopCurrentSongForPlayer(player) {
-    if (currentSongIndex < 0) return;
+    const soundInstance = activeSoundInstances.get(player.id);
+    if (!soundInstance) return;
 
     try {
-        player.stopSound(SONGS[currentSongIndex].id);
+        soundInstance.stop();
     } catch (error) {
         console.warn(`[Luminote Xmas BGM] ${player.name} の音楽停止に失敗: ${error}`);
+    } finally {
+        activeSoundInstances.delete(player.id);
     }
 }
 
@@ -130,25 +137,17 @@ function enforcePlayerMusicSettings() {
     for (const player of world.getAllPlayers()) {
         if (isMusicEnabled(player) && getMusicVolume(player) > 0) continue;
 
-        try {
-            player.stopSound(soundId);
-        } catch (error) {
-            console.warn(`[Luminote Xmas BGM] ${player.name} の設定反映に失敗: ${error}`);
-        }
+        stopCurrentSongForPlayer(player);
     }
 }
 
 function stopSongForAllPlayers(songIndex) {
     if (songIndex < 0 || songIndex >= SONGS.length) return;
-    const soundId = SONGS[songIndex].id;
 
     for (const player of world.getAllPlayers()) {
-        try {
-            player.stopSound(soundId);
-        } catch (error) {
-            console.warn(`[Luminote Xmas BGM] ${player.name} の曲停止に失敗: ${error}`);
-        }
+        stopCurrentSongForPlayer(player);
     }
+    activeSoundInstances.clear();
 }
 
 function openVolumeMenu(player) {
